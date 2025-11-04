@@ -1,0 +1,100 @@
+=======================================
+🎲 Manual do Jogo: Batalha Naval (Console)
+=======================================
+
+Este guia explica como compilar e jogar a versão de Batalha Naval em C.
+
+-------------------------------
+1. Como Rodar o Jogo (Compilação)
+-------------------------------
+
+Este é um programa escrito em linguagem C. Ele não roda sozinho; você precisa primeiro "compilá-lo" para criar um arquivo executável.
+
+Pré-requisitos:
+* Você precisa de um compilador C. O mais comum é o GCC.
+    * No Linux (Ubuntu/Debian): sudo apt install build-essential
+    * No macOS: Abra o Terminal e digite xcode-select --install
+    * No Windows: Recomendo instalar o MinGW-w64 (que fornece o GCC) ou usar o WSL (Subsistema Windows para Linux).
+
+Passos para Compilar e Rodar:
+
+1. Salve o Código: Salve o código em um arquivo chamado "batalha.c".
+
+2. Abra o Terminal: Abra seu terminal (Prompt de Comando, PowerShell, Terminal, etc.).
+
+3. Navegue até a Pasta: Use o comando "cd" para navegar até o diretório onde você salvou o arquivo "batalha.c".
+   * Exemplo: cd Documentos/Projetos
+
+4. Compile o Código: Digite o seguinte comando e pressione Enter:
+   
+   gcc -o batalha batalha.c
+   
+   * "gcc" é o compilador.
+   * "-o batalha" diz ao compilador para criar um arquivo executável chamado "batalha".
+   * "batalha.c" é o seu arquivo de código-fonte.
+
+5. Execute o Jogo:
+   * No Linux/macOS: Digite ./batalha
+   * No Windows: Digite batalha.exe (ou apenas batalha)
+
+Se tudo deu certo, o jogo irá iniciar no seu terminal!
+
+-------------------------------
+2. Manual: Como Jogar
+-------------------------------
+
+Objetivo
+O objetivo é simples: afundar todos os navios do seu oponente (o Computador) antes que ele afunde todos os seus.
+
+A Frota
+Cada jogador tem uma frota de 5 navios de tamanhos diferentes:
+* Porta-aviões: 5 espaços
+* Navio-tanque: 4 espaços
+* Encouraçado: 3 espaços
+* Submarino: 3 espaços
+* Contratorpedeiro: 2 espaços
+
+Passo 1: Posicionamento dos Navios
+
+No início do jogo, você terá uma escolha:
+* Posicionar Manualmente (S):
+    * Você digitará "S" (Sim).
+    * O jogo pedirá para você posicionar cada um dos 5 navios, um por um.
+    * Você deve digitar a coordenada inicial (ex: A1, B5) e a orientação (H para Horizontal ou V para Vertical).
+    * Exemplo de entrada: B3 H (posiciona um navio começando em B3, indo para a direita).
+* Posicionar Aleatoriamente (N):
+    * Você digitará "N" (Não).
+    * O jogo irá posicionar automaticamente todos os seus 5 navios em locais aleatórios no seu tabuleiro.
+
+O computador SEMPRE posiciona seus navios aleatoriamente.
+
+Passo 2: A Batalha (Turnos)
+
+O jogo é jogado em turnos. Você sempre começa.
+
+Seu Turno:
+1. Você verá dois tabuleiros:
+   * Seu Tabuleiro (esquerda): Mostra seus navios (S) e os tiros que o inimigo deu (X ou o).
+   * Tabuleiro do Inimigo (direita): Mostra apenas os tiros que *você* já deu. "." é água, "o" é um erro, "X" é um acerto.
+2. Digite uma coordenada para atirar (ex: A5 ou C9).
+3. Se você ERRAR ("o"): O jogo informa "Errou". Seu turno acaba e é a vez do computador.
+4. Se você ACERTAR ("X"): O jogo informa "Acertou!".
+   * REGRA ESPECIAL: Você ganha o direito de jogar novamente. Você continuará jogando até errar um tiro.
+
+Turno do Computador:
+1. O computador escolherá uma coordenada aleatória para atirar no seu tabuleiro.
+2. O jogo informará se ele "Acertou!" ou "Errou.".
+3. REGRA ESPECIAL: Assim como você, se o computador acertar um dos seus navios, ele também jogará novamente até errar.
+
+Legenda do Tabuleiro
+* S: Navio (visível apenas no seu tabuleiro)
+* X: Acerto (um tiro que atingiu um navio)
+* o: Erro (um tiro que atingiu a água)
+* .: Água (área desconhecida ou não atingida)
+
+Fim de Jogo
+O jogo termina quando um dos jogadores afunda o último pedaço de navio do oponente.
+* Você Vence: Se você afundar todos os 17 pedaços dos navios do computador.
+* Você Perde: Se o computador afundar todos os 17 pedaços dos seus navios.
+
+No final, o jogo mostrará os dois tabuleiros com todas as posições dos navios reveladas.
